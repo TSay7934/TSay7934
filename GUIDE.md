@@ -45,7 +45,7 @@ C++ 默认使用 `nf-seti-cpp`，可切换为六边形图标 `nf-custom-cpp`。R
 - `projects = ["KReader-releases", "second-repo", "third-repo"]` 按数组顺序展示，使用仓库短名称。只填一个就只显示一个，不额外补位。
 - 大小写不敏感，忽略重复、无效或非公开的项目，最多取前三个有效项，不显示编号。没有可用项目时隐藏整行。配置文件会随仓库发布，请只填写公开名称。
 
-GitHub 中每个项目独占一行，点击带箭头的项目名或所在横行即可进入对应仓库。完整 SVG 用作本地预览，README 使用 assets/readme 下的图片分段及 HTML 链接。
+每个项目独占一行，只显示仓库名，不附带链接。README 根据屏幕宽度显示完整的桌面版或移动版 SVG。
 
 本地重绘使用最近一次公开快照。新建项目或修改仓库可见性后，请先运行 `python scripts/build.py --refresh` 或触发 Actions 更新列表。
 

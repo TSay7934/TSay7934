@@ -1,8 +1,7 @@
-"""Render full previews and independently linkable GitHub README rows."""
+"""Render desktop and mobile SVGs for the GitHub profile README."""
 import re
 import unicodedata
 from html import escape
-from urllib.parse import quote
 
 import calendar_svg
 import stack
@@ -10,7 +9,6 @@ from art import draw_logo
 
 ICONS = {
     "stack": "M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5",
-    "external": "M5 19 19 5M6 5h13v13",
     "terminal": "M4 5l7 7-7 7M13 19h8",
     "user": "M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2",
     "calendar": "M3 5h18v16H3zM3 10h18M7 3v4M17 3v4M7 14h2M13 14h2M7 17h2",
@@ -84,8 +82,6 @@ class Terminal:
         self.facts["project"] = self.projects[0] if self.projects else ""
         self.stack = stack.resolve(config["profile"].get("stack", stack.DEFAULT))
         self.facts["stack"] = " · ".join(name for name, _ in self.stack)
-        self.links = []
-        self.slices = {}
 
     def expand(self, value):
         return " ".join(re.sub(r"\{(\w+)\}", lambda m: self.facts[m[1]], value).split())
@@ -128,7 +124,6 @@ class Terminal:
 
     def artwork(self, cx, cy, image, lines):
         cfg = self.cfg["art"]
-        start = len(self.parts)
         self.add(f'<g transform="translate({cx} {cy}) scale({.93 if self.mobile else 1})">')
         if cfg["orbit"]:
             self.add(f'<g fill="none" stroke="{mix(self.border,self.muted,.33)}" transform="rotate(-9)">'
@@ -149,8 +144,6 @@ class Terminal:
         self.add(f'<g class="glow" transform="translate({dx} {dy})">')
         self.add(draw_logo(image, lines, cfg, self.accent, 296 if cfg["orbit"] else 388, 202))
         self.add("</g></g>")
-        self.art_parts = self.parts[start:]
-        self.art_bottom = cy + 128
         self.css.append("@keyframes breathe{from{opacity:.82}to{opacity:1}}.glow{animation:breathe 3s ease-in-out infinite alternate}")
 
     def hero(self, image, lines):
@@ -165,14 +158,13 @@ class Terminal:
         for key, name, template in config_rows:
             if template == "{projects}":
                 for i, project in enumerate(self.projects):
-                    url = f'https://github.com/{quote(self.data["login"], safe="")}/{quote(project, safe="")}'
-                    rows.append((key if not i else None, name if not i else "", project, url))
+                    rows.append((key if not i else None, name if not i else "", project, 36))
             elif template == "{stack}":
                 for i, line in enumerate(stack.lines(self.stack, self.w-p-val_x, units, fit)):
-                    rows.append((key if not i else None, name if not i else "", line, None))
+                    rows.append((key if not i else None, name if not i else "", line, 34))
             elif value := self.expand(template):
-                rows.append((key, name, value, None))
-        h = 106 + sum(36 if url else 34 for _, _, _, url in rows)
+                rows.append((key, name, value, 34))
+        h = 106 + sum(height for _, _, _, height in rows)
         if self.mobile:
             self.artwork(self.w/2, 234, image, lines)
             x, top, bottom = p, 375, 375+h
@@ -186,25 +178,15 @@ class Terminal:
         self.label(x+fs*.605*len(login)+3, top+28, "@github", 22, self.muted)
         self.rect(x, top+45, length, 1, self.border)
         y0 = int(top + 54)
-        for key, name, value, url in rows:
-            height = 36 if url else 34
+        for key, name, value, height in rows:
             y = y0 + height//2 + 7
-            start = len(self.parts)
             if key:
                 self.icon(key, x+10, y-6, 20, self.fg)
                 self.label(x+34, y, fit(name, (val_x-x-40)/11), 18, self.muted, mono=True)
             if isinstance(value, list):
                 stack.draw(self, value, val_x, y)
-                y0 += height
-                continue
-            text = fit(value, (self.w-p-val_x-(24 if url else 0))/11.5)
-            if url:
-                self.add(f'<a href="{escape(url)}" data-top="{y0}" data-height="{height}">')
-            self.label(val_x, y, text, 19, mono=True)
-            if url:
-                self.icon("external", val_x + units(text)*11 + 12, y-6, 15, self.muted, 2.2)
-                self.add("</a>")
-                self.links.append((value, url, y0, height, start, len(self.parts)))
+            else:
+                self.label(val_x, y, fit(value, (self.w-p-val_x)/11.5), 19, mono=True)
             y0 += height
         for j in range(8):
             c = mix(self.levels[0], self.fg, j / 7) if j < 7 else self.accent
@@ -323,28 +305,12 @@ class Terminal:
         h = self.footer(round(y))
         stop = "*{animation:none!important}"
         self.css.append("@media(prefers-reduced-motion:reduce){"+stop+"}" if self.theme["animation"] else stop)
-        full = self.frame(0, h, h, self.parts)
-        # SVG in an <img> cannot receive pointer events. A matched pair of
-        # desktop/mobile images lets each row have a real HTML anchor.
-        if self.links:
-            first, last = self.links[0], self.links[-1]
-            self.slices["top"] = self.frame(0, first[2], h, self.parts[:first[4]])
-            for i, (name, url, y0, height, a, b) in enumerate(self.links):
-                art = self.art_parts if y0 < self.art_bottom else []
-                self.slices[f"project-{i}"] = self.frame(y0, height, h, art + self.parts[a:b])
-            bottom = last[2] + last[3]
-            art = self.art_parts if bottom < self.art_bottom else []
-            self.slices["bottom"] = self.frame(bottom, h-bottom, h, art + self.parts[last[5]:])
-        return full
-
-    def frame(self, y, height, h, parts):
         title = escape(self.data["login"] + " / fastfetch")
-        styles = self.css if y+height == h else [self.css[0], self.css[-1]]
         return (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
-                f'viewBox="0 {y} {self.w} {height}" width="{self.w}" height="{height}" '
+                f'viewBox="0 0 {self.w} {h}" width="{self.w}" height="{h}" '
                 f'preserveAspectRatio="none" role="img">\n'
-                f'<title>{title}</title>\n<style>{"".join(styles)}</style>\n'
+                f'<title>{title}</title>\n<style>{"".join(self.css)}</style>\n'
                 f'<clipPath id="window"><rect x=".5" y=".5" width="{self.w-1}" height="{h-1}" rx="17"/></clipPath>\n'
                 f'<g clip-path="url(#window)" text-rendering="geometricPrecision" font-family="{self.regular}">'
-                f'<rect width="{self.w}" height="{h}" fill="{self.bg}"/>\n' + "\n".join(parts) +
+                f'<rect width="{self.w}" height="{h}" fill="{self.bg}"/>\n' + "\n".join(self.parts) +
                 f'\n</g><rect x=".5" y=".5" width="{self.w-1}" height="{h-1}" rx="17" fill="none" stroke="{self.border}"/></svg>\n')

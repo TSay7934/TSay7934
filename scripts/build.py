@@ -40,26 +40,13 @@ def readme(terminal):
     text = (ROOT/"README.md").read_text(encoding="utf8")
     if text.count(START) != 1 or text.count(END) != 1 or text.index(START) > text.index(END):
         raise ValueError("Restore the terminal:start and terminal:end markers in README.md")
-    html = []
-
-    def picture(key, alt, url=None):
-        desktop = f"readme/{key}.svg" if key else "profile.svg"
-        mobile = f"readme/{key}-mobile.svg" if key else "mobile.svg"
-        img = (f'<picture><source media="(max-width: 600px)" srcset="./assets/{mobile}">'
-               f'<img align="top" width="100%" src="./assets/{desktop}" alt="{escape(alt)}"></picture>')
-        if url:
-            img = f'<a href="{escape(url)}">{img}</a>'
-        html.append(f"<div>{img}</div>")
-
-    title = terminal.data["login"] + " · fastfetch"
-    if terminal.links:
-        picture("top", title)
-        for i, (name, url, *_) in enumerate(terminal.links):
-            picture(f"project-{i}", name, url)
-        picture("bottom", "Most Used Languages · Contribution Snake")
-    else:
-        picture("", title + " · Most Used Languages · Contribution Snake")
-    return (text.split(START)[0] + START + "\n\n" + "\n".join(html)
+    alt = [terminal.data["login"], "fastfetch"]
+    if any(template == "{projects}" for _, _, template in terminal.cfg["profile"]["rows"]):
+        alt.extend(terminal.projects)
+    alt.extend(["Most Used Languages", "Contribution Snake"])
+    html = ('<div><picture><source media="(max-width: 600px)" srcset="./assets/mobile.svg">'
+            f'<img align="top" width="100%" src="./assets/profile.svg" alt="{escape(" · ".join(alt))}"></picture></div>')
+    return (text.split(START)[0] + START + "\n\n" + html
             + "\n\n" + END + text.split(END)[1]).encode()
 
 
@@ -80,10 +67,6 @@ def build(cfg, data, avatar):
         svg = terminal.render(im, lines)
         if not mobile:
             files["README.md"] = readme(terminal)
-        for key, part in terminal.slices.items():
-            ElementTree.fromstring(part)
-            suffix = "-mobile" if mobile else ""
-            files[f"assets/readme/{key}{suffix}.svg"] = part.encode()
         ElementTree.fromstring(svg)
         files[f"assets/{name}.svg"] = svg.encode()
     return files
@@ -131,10 +114,6 @@ def main():
         path.parent.mkdir(exist_ok=True)
         path.write_bytes(content)
         print(f"{name}  {len(content):,} bytes")
-    for old in (ROOT/"assets/readme").glob("*.svg"):
-        if re.fullmatch(r"(top|bottom|project-[0-2])(-mobile)?\.svg", old.name):
-            if old.relative_to(ROOT).as_posix() not in files:
-                old.unlink()
 
 
 if __name__ == "__main__":
