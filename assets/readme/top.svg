@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 316" width="960" height="316" preserveAspectRatio="none" role="img">
 <title>TSay7934 / fastfetch</title>
 <style>@keyframes breathe{from{opacity:.82}to{opacity:1}}.glow{animation:breathe 3s ease-in-out infinite alternate}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
-<clipPath id="window"><rect x=".5" y=".5" width="959" height="944" rx="17"/></clipPath>
-<g clip-path="url(#window)" text-rendering="geometricPrecision" font-family="Consolas, Hack, Noto Sans SC, monospace"><rect width="960" height="945" fill="#0B0C0E"/>
+<clipPath id="window"><rect x=".5" y=".5" width="959" height="980" rx="17"/></clipPath>
+<g clip-path="url(#window)" text-rendering="geometricPrecision" font-family="Consolas, Hack, Noto Sans SC, monospace"><rect width="960" height="981" fill="#0B0C0E"/>
 <rect x="0.00" y="0.00" width="960.00" height="52.00" rx="0" fill="#161719"/>
 <rect x="0.00" y="51.00" width="960.00" height="1.00" rx="0" fill="#303236"/>
 <circle cx="24" cy="26" r="5.8" fill="#f2f2f2"/>
@@ -31,7 +31,7 @@
 </g>
 <path transform="translate(36.5 81.5) scale(0.9583)" d="M8 4l8 8-8 8" fill="none" stroke="#FFFFFF" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="69" y="100" font-size="22" fill="#F2F2F2" font-weight="700" xml:space="preserve">fastfetch</text>
-<g transform="translate(249 264.0) scale(1)">
+<g transform="translate(249 282.0) scale(1)">
 <g fill="none" stroke="#56585d" transform="rotate(-9)"><ellipse rx="207" ry="106"/><ellipse rx="216" ry="115" stroke-dasharray="2 7" opacity=".68"/></g>
 <path transform="translate(-182 -64) scale(5)" fill="#F2F2F2" d="M0-1Q.07-.09.86 0Q.07.09 0 1Q-.07.09-.86 0Q-.07-.09 0-1Z"/>
 <path transform="translate(-115 -105) scale(3.3)" fill="#F2F2F2" d="M0-1Q.07-.09.86 0Q.07.09 0 1Q-.07.09-.86 0Q-.07-.09 0-1Z"/>
@@ -77,7 +77,7 @@
 <text x="656" y="238" font-size="19" fill="#F2F2F2" font-weight="400" xml:space="preserve" font-family="Consolas, Hack, Maple Mono Normal NF CN, Noto Mono SC, Noto Sans Mono CJK SC, Noto Sans SC, monospace">2026-08-06</text>
 <path transform="translate(514.0 256.0) scale(0.8333)" d="M5 4a2 2 0 0 1 2-2h12v16H7a2 2 0 0 0 0 4h12M5 4v16M10 2v8l2-2 2 2V2" fill="none" stroke="#F2F2F2" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="548" y="272" font-size="18" fill="#A3A6AB" font-weight="400" xml:space="preserve" font-family="Consolas, Hack, Maple Mono Normal NF CN, Noto Mono SC, Noto Sans Mono CJK SC, Noto Sans SC, monospace">Repos</text>
-<text x="656" y="272" font-size="19" fill="#F2F2F2" font-weight="400" xml:space="preserve" font-family="Consolas, Hack, Maple Mono Normal NF CN, Noto Mono SC, Noto Sans Mono CJK SC, Noto Sans SC, monospace">1 public</text>
+<text x="656" y="272" font-size="19" fill="#F2F2F2" font-weight="400" xml:space="preserve" font-family="Consolas, Hack, Maple Mono Normal NF CN, Noto Mono SC, Noto Sans Mono CJK SC, Noto Sans SC, monospace">3 public</text>
 <path transform="translate(514.0 290.0) scale(0.8333)" d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" fill="none" stroke="#F2F2F2" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="548" y="306" font-size="18" fill="#A3A6AB" font-weight="400" xml:space="preserve" font-family="Consolas, Hack, Maple Mono Normal NF CN, Noto Mono SC, Noto Sans Mono CJK SC, Noto Sans SC, monospace">Stack</text>
 <path data-stack="0" transform="translate(656.0 291.0) scale(0.017578125)" fill="#FFFFFF" d="M431 49Q517 49 587 84Q656 118 702 164L576 308Q572 304 560 295Q548 286 543 283Q538 279 529 274Q520 270 512 267Q507 266 491 261Q474 256 460 253Q447 250 431 250Q391 250 357 267Q317 287 293 319Q270 350 253 400Q236 451 236 509Q236 642 293 699Q353 768 443 768Q489 768 523 751Q564 731 587 699L713 843Q660 904 587 940Q517 975 431 975Q352 975 265 946Q186 920 127 860Q108 841 91 813Q74 785 64 763Q55 742 40 705Q0 625 0 509Q0 399 34 313Q69 227 127 170Q181 115 265 78Q330 49 431 49ZM817 337H915V452H1024V549H915V670H817V549H707V452H817ZM489 360H569V458H661V538H569V641H489V538H397V458H489Z"/>
@@ -86,4 +86,4 @@
 <text x="757.5" y="306" font-size="17" fill="#F2F2F2" font-weight="400" xml:space="preserve" font-family="Consolas, Hack, Maple Mono Normal NF CN, Noto Mono SC, Noto Sans Mono CJK SC, Noto Sans SC, monospace">ROS 2</text>
 <path data-stack="2" transform="translate(827.0 291.0) scale(0.017578125)" fill="#FFFFFF" d="M389 496Q327 496 281 540Q236 585 236 645V755H152Q101 755 69 722Q37 689 23 632Q6 558 6 507Q6 456 23 385Q37 326 79 293Q120 261 175 261H512V228H269V137Q269 109 274 90Q278 71 291 54Q304 37 328 27Q352 16 390 10Q443 0 506 0Q576 0 633 10Q684 18 719 54Q754 89 754 137V369Q754 421 719 458Q684 496 633 496ZM341 154Q355 168 374 168Q393 168 406 154Q420 141 420 121Q420 102 406 89Q393 75 374 75Q355 75 341 89Q328 102 328 121Q328 141 341 154ZM1000 385Q1018 460 1018 517Q1019 573 1000 632Q989 663 980 683Q970 704 956 721Q942 738 923 746Q904 755 877 755H512V789H754V881Q754 907 745 928Q735 949 717 963Q699 978 679 988Q658 998 633 1006Q562 1025 506 1024Q451 1023 390 1006Q337 990 303 959Q269 928 269 881V649Q269 598 305 559Q340 520 389 520H633Q696 520 742 476Q788 432 788 369V261H877Q928 261 956 294Q985 326 1000 385ZM681 864Q667 851 648 851Q630 851 616 864Q603 878 603 897Q603 916 616 930Q630 944 648 944Q667 944 681 930Q694 916 694 897Q694 878 681 864Z"/>
 <text x="851.0" y="306" font-size="17" fill="#F2F2F2" font-weight="400" xml:space="preserve" font-family="Consolas, Hack, Maple Mono Normal NF CN, Noto Mono SC, Noto Sans Mono CJK SC, Noto Sans SC, monospace">Python</text>
-</g><rect x=".5" y=".5" width="959" height="944" rx="17" fill="none" stroke="#303236"/></svg>
+</g><rect x=".5" y=".5" width="959" height="980" rx="17" fill="none" stroke="#303236"/></svg>

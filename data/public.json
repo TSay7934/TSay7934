@@ -3,11 +3,12 @@
   "name": "TSay",
   "bio": "黑夜问白天，愿与愁无言。",
   "joined": "2026-08-06",
-  "repos": 1,
+  "repos": 3,
   "followers": 2,
   "following": 1,
   "projects": [
-    "KReader-releases"
+    "KReader-releases",
+    "ROS2_Learning"
   ],
   "languages": {
     "TypeScript": 39.06,
@@ -150,7 +151,7 @@
         4
       ],
       "2026-12-31": [
-        6,
+        8,
         1
       ]
     }

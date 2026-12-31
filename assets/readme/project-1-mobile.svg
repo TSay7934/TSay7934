@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 601 464 36" width="464" height="36" preserveAspectRatio="none" role="img">
+<title>TSay7934 / fastfetch</title>
+<style>@keyframes breathe{from{opacity:.82}to{opacity:1}}.glow{animation:breathe 3s ease-in-out infinite alternate}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<clipPath id="window"><rect x=".5" y=".5" width="463" height="1190" rx="17"/></clipPath>
+<g clip-path="url(#window)" text-rendering="geometricPrecision" font-family="Consolas, Hack, Noto Sans SC, monospace"><rect width="464" height="1191" fill="#0B0C0E"/>
+<a href="https://github.com/TSay7934/ROS2_Learning" data-top="601" data-height="36">
+<text x="166" y="626" font-size="19" fill="#F2F2F2" font-weight="400" xml:space="preserve" font-family="Consolas, Hack, Maple Mono Normal NF CN, Noto Mono SC, Noto Sans Mono CJK SC, Noto Sans SC, monospace">ROS2_Learning</text>
+<path transform="translate(313.5 612.5) scale(0.6250)" d="M5 19 19 5M6 5h13v13" fill="none" stroke="#A3A6AB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</a>
+</g><rect x=".5" y=".5" width="463" height="1190" rx="17" fill="none" stroke="#303236"/></svg>

@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 316 960 36" width="960" height="36" preserveAspectRatio="none" role="img">
 <title>TSay7934 / fastfetch</title>
 <style>@keyframes breathe{from{opacity:.82}to{opacity:1}}.glow{animation:breathe 3s ease-in-out infinite alternate}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
-<clipPath id="window"><rect x=".5" y=".5" width="959" height="944" rx="17"/></clipPath>
-<g clip-path="url(#window)" text-rendering="geometricPrecision" font-family="Consolas, Hack, Noto Sans SC, monospace"><rect width="960" height="945" fill="#0B0C0E"/>
-<g transform="translate(249 264.0) scale(1)">
+<clipPath id="window"><rect x=".5" y=".5" width="959" height="980" rx="17"/></clipPath>
+<g clip-path="url(#window)" text-rendering="geometricPrecision" font-family="Consolas, Hack, Noto Sans SC, monospace"><rect width="960" height="981" fill="#0B0C0E"/>
+<g transform="translate(249 282.0) scale(1)">
 <g fill="none" stroke="#56585d" transform="rotate(-9)"><ellipse rx="207" ry="106"/><ellipse rx="216" ry="115" stroke-dasharray="2 7" opacity=".68"/></g>
 <path transform="translate(-182 -64) scale(5)" fill="#F2F2F2" d="M0-1Q.07-.09.86 0Q.07.09 0 1Q-.07.09-.86 0Q-.07-.09 0-1Z"/>
 <path transform="translate(-115 -105) scale(3.3)" fill="#F2F2F2" d="M0-1Q.07-.09.86 0Q.07.09 0 1Q-.07.09-.86 0Q-.07-.09 0-1Z"/>
@@ -44,4 +44,4 @@
 <text x="656" y="341" font-size="19" fill="#F2F2F2" font-weight="400" xml:space="preserve" font-family="Consolas, Hack, Maple Mono Normal NF CN, Noto Mono SC, Noto Sans Mono CJK SC, Noto Sans SC, monospace">KReader-releases</text>
 <path transform="translate(836.5 327.5) scale(0.6250)" d="M5 19 19 5M6 5h13v13" fill="none" stroke="#A3A6AB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 </a>
-</g><rect x=".5" y=".5" width="959" height="944" rx="17" fill="none" stroke="#303236"/></svg>
+</g><rect x=".5" y=".5" width="959" height="980" rx="17" fill="none" stroke="#303236"/></svg>
