@@ -1,0 +1,80 @@
+# 改这一个文件即可。推送到默认分支后，Actions 自动重新绘制。
+[profile]
+username = "TSay7934"
+# 留空按推送时间从新到旧取 3 个。手动填写时只按数组顺序展示，不补位。
+# 例如 projects = ["KReader-releases", "second-repo", "third-repo"]
+projects = []
+# 按顺序显示，[] 隐藏。icon 填 Nerd Fonts 图标名、U+ 编码或字形。
+stack = [
+  { name = "C++",    icon = "nf-seti-cpp" },
+  { name = "ROS 2",  icon = "local-ros2" },
+  { name = "Python", icon = "nf-dev-python" },
+]
+# 支持 {login} {name} {bio} {joined} {repos} {followers} {following} {stack} {projects} {theme}
+# 行格式：[图标名, 标签, 内容]。留空不显示，可增删、改顺序。
+rows = [
+  ["user",     "Name",     "{name}"],
+  ["calendar", "Joined",   "{joined}"],
+  ["repo",     "Repos",    "{repos} public"],
+  ["stack",    "Stack",    "{stack}"],
+  ["box",      "Projects", "{projects}"],
+  ["cpu",      "OS",       ""],   # 例：Arch Linux
+  ["terminal", "Shell",    ""],   # 例：PowerShell
+  ["code",     "Editor",   ""],   # 例：Neovim
+  ["star",     "Focus",    ""],   # 例：eBooks / UI
+  ["pin",      "Location", ""],
+]
+
+[theme]
+name = "Monochrome"
+background = "#0B0C0E"
+panel = "#161719"
+border = "#303236"
+text = "#F2F2F2"
+muted = "#A3A6AB"
+accent = "#FFFFFF"   # 想换成参考图那种红，试试 #E0202C
+# 五档贡献颜色，从无活动到最活跃。色卡、图像和语言条的颜色也由主题派生。
+levels = ["#242629", "#575A60", "#8B8E93", "#BBBEC2", "#F2F2F2"]
+moons = true
+animation = true
+
+[fonts]
+latin = "Consolas, Hack"
+chinese = "Noto Sans SC"
+# 对齐的 fastfetch 信息行、状态栏优先用中英文等宽字体。
+mono = "Consolas, Hack, Maple Mono Normal NF CN, Noto Mono SC, Noto Sans Mono CJK SC" 
+
+[art]
+# github 跟随当前 GitHub 头像，也可填仓库内图片，如 "images/me.png"
+source = "github"
+mode = "braille"     # braille（盲文点阵） / pixel（方块像素） / original（原图）
+columns = 52         # Braille 每个字符含 2×4 个点，范围 16–96
+pixel_width = 64
+contrast = 1.14
+invert = false       # 白底黑字改 true
+trim = true          # 去掉与四角相似的纯色空白
+orbit = true         # 星轨装饰
+optical_center = true  # 按点阵的亮度重心校正位置
+offset_x = 5          # 在校正后微调，正值向右
+offset_y = -5          # 正值向下
+dither = "auto"      # auto / on / off。照片建议 on，双色标志用 off
+
+[typing]
+# 多行依次打字，使用公开签名或替换成你自己的文本。空数组隐藏此行。
+lines = ["{bio}"]
+type_seconds = 2.2
+hold_seconds = 4.4
+erase_seconds = 0.75
+cursor = "vintage"    # vintage 下半块 / block 整块 / bar 竖线
+
+[languages]
+limit = 6
+include_forks = false
+include_private = true  # 只保存合并占比，不保存私密仓库名或逐仓数据
+exclude = []         # 额外排除的仓库名，主页同名仓库始终排除
+ignore = []          # 例：["HTML", "CSS"]
+
+[snake]
+order = "count"       # count 按实际次数升序 / level 按色阶从暗到亮
+length = 14          # 5–22
+steps_per_second = 7.5
