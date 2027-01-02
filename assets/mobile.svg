@@ -557,6 +557,7 @@
 <use xlink:href="#cell" x="408.15" y="31.40" fill="#242629"/>
 <use xlink:href="#cell" x="408.15" y="31.40" fill="#575A60" style="animation:e132 35.33333s linear -5.33333s infinite"/>
 <use xlink:href="#cell" x="408.15" y="39.25" fill="#242629"/>
+<use xlink:href="#cell" x="408.15" y="47.09" fill="#242629"/>
 <clipPath id="field"><rect x="-1" y="-1" width="416.00" height="56.94"/></clipPath>
 <g clip-path="url(#field)">
 <g class="snake" transform="translate(149.13 31.40)" style="animation-delay:-3.60000s" opacity="0.389">
